@@ -43,8 +43,8 @@ pytest
 
 ## Insights and CSV export
 
-The dashboard's **Insights** page (owners and staff) summarises a store's events for up to 366 days. It uses two
-endpoints, both limited to the user's own store:
+Added in version 0.2.0. The dashboard's **Insights** page (owners and staff) summarises a store's events for up to
+366 days. It uses two endpoints, both limited to the user's own store:
 
 | Endpoint | Returns |
 |---|---|
@@ -59,13 +59,14 @@ in Tashkent time. False-alarm rate = dismissed ÷ (confirmed + dismissed), empty
 LUMI uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`) and keeps a [changelog](CHANGELOG.md).
 Before 1.0.0, new features raise MINOR and bug fixes raise PATCH.
 
-- Every PR with a user-visible change adds a line under **Unreleased** in `CHANGELOG.md`.
+- Every PR with a user-visible change adds a line under **Unreleased** in `CHANGELOG.md`. A PR that raises the
+  version lists its changes under that version instead.
 - The version lives in `backend/app/version.py` and `frontend/package.json`; a test keeps them equal.
 
 To release:
 
-1. In a PR, rename **Unreleased** to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty **Unreleased** section above it and
-   update the links at the bottom of the changelog. Merge it.
+1. Make sure the changelog on `main` has a `## [X.Y.Z] - YYYY-MM-DD` section, an empty **Unreleased** section above
+   it and up-to-date links at the bottom. If not, add them in a PR and merge it.
 2. Tag the merge commit and push the tag: `git tag -a vX.Y.Z -m "LUMI vX.Y.Z"`, then `git push origin vX.Y.Z`.
 3. On GitHub, open **Releases → Draft a new release**, choose the tag, paste the changelog section and publish.
 

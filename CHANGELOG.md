@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Planned release: [0.2.0]. Rename this heading to `## [0.2.0] - YYYY-MM-DD` when releasing.
+## [0.2.0] - 2026-12-01
 
 ### Added
 
@@ -37,4 +37,5 @@ Baseline MVP, recorded after the fact; it was not tagged.
 - React dashboard: login, store setup, live alerts, event log, event review, cameras and zone editor.
 - Backend test suite and CI, test plan, Docker Compose development stack.
 
-[Unreleased]: https://github.com/SPM-LUMI/SPM-LUMI/commits/main
+[Unreleased]: https://github.com/SPM-LUMI/SPM-LUMI/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/SPM-LUMI/SPM-LUMI/releases/tag/v0.2.0
