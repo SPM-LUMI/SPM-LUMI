@@ -729,6 +729,157 @@ tbody tr:hover {
   margin-right: 8px;
 }
 
+/* ---------- Insights ---------- */
+
+.filters-wrap {
+  flex-wrap: wrap;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat strong {
+  font-size: 26px;
+  font-weight: 650;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.series-confirmed {
+  background: var(--red);
+}
+
+.series-dismissed {
+  background: #8c94a6;
+}
+
+.series-pending {
+  background: #d99a00;
+}
+
+.chart-readout {
+  min-height: 21px;
+}
+
+.chart {
+  display: flex;
+  gap: 8px;
+}
+
+.chart-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 180px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.chart-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.chart-plot {
+  display: flex;
+  gap: 2px;
+  height: 180px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart-day {
+  display: flex;
+  flex: 1 0 4px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.chart-day:hover {
+  background: var(--grey-bg);
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 100%;
+  max-width: 24px;
+  min-height: 3px;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+
+.chart-bar span {
+  flex-basis: 0;
+}
+
+.chart-dates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+summary {
+  color: var(--primary);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.chart-table {
+  max-height: 260px;
+  margin-top: 8px;
+  overflow: auto;
+}
+
+.table-title {
+  padding: 16px 16px 6px;
+}
+
+.chart-table tbody tr,
+.table-static tbody tr {
+  cursor: default;
+}
+
 /* ---------- Event review ---------- */
 
 .review {

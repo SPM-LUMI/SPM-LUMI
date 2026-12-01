@@ -5,6 +5,33 @@ export const formatTime = (iso) =>
 
 export const percent = (score) => `${Math.round(score * 100)}%`;
 
+// Calendar days are "YYYY-MM-DD" strings in Tashkent time, matching the backend.
+export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(new Date());
+
+export function daysBefore(day, count) {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - count);
+  return date.toISOString().slice(0, 10);
+}
+
+export const formatDay = (day) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+// Save a downloaded blob as a file.
+export function saveFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
 export function timeAgo(iso) {
   if (!iso) return "Never";
   const minutes = Math.floor((Date.now() - new Date(iso)) / 60000);

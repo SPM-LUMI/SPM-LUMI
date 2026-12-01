@@ -5,6 +5,7 @@ import CameraForm from "./pages/CameraForm.jsx";
 import Cameras from "./pages/Cameras.jsx";
 import EventReview from "./pages/EventReview.jsx";
 import Events from "./pages/Events.jsx";
+import Insights from "./pages/Insights.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Settings from "./pages/Settings.jsx";
@@ -14,6 +15,7 @@ import ZoneEditor from "./pages/ZoneEditor.jsx";
 const NAV = [
   { to: "/alerts", label: "Alerts" },
   { to: "/events", label: "Events" },
+  { to: "/insights", label: "Insights" },
   { to: "/cameras", label: "Cameras" },
   { to: "/settings", label: "Settings" },
 ];
@@ -112,6 +114,7 @@ export default function App() {
             <Route path="/alerts" element={<Alerts />} />
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<EventReview />} />
+            <Route path="/insights" element={<Insights />} />
             <Route path="/cameras" element={<Cameras />} />
             <Route path="/settings" element={<Settings />} />
             <Route element={<RequireOwner />}>
