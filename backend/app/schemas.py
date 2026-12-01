@@ -1,6 +1,6 @@
 """Request/response bodies (Pydantic). These define the API contract in docs/frontend-spec.md."""
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -165,6 +165,33 @@ class EventList(BaseModel):
 
 class ReviewIn(BaseModel):
     status: Literal["confirmed", "dismissed"]
+
+
+# ---------- Insights ----------
+
+class StatusCounts(BaseModel):
+    total: int
+    pending: int
+    confirmed: int
+    dismissed: int
+    false_alarm_rate: float | None  # dismissed / reviewed, 0..1; null when nothing is reviewed
+
+
+class CameraStats(StatusCounts):
+    camera_id: int
+    camera_name: str
+
+
+class DayStats(StatusCounts):
+    date: date  # a calendar day in Tashkent time
+
+
+class EventStats(BaseModel):
+    date_from: date
+    date_to: date
+    totals: StatusCounts
+    cameras: list[CameraStats]  # every camera of the store, including those without events
+    daily: list[DayStats]  # every day of the range, oldest first
 
 
 # ---------- Edge agent ----------

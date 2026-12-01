@@ -6,9 +6,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import agent, auth, cameras, events, stores
+from app.routers import agent, auth, cameras, events, insights, stores
+from app.version import __version__
 
-app = FastAPI(title=settings.app_name)
+app = FastAPI(title=settings.app_name, version=__version__)
 
 # Let the React dev server (another origin) call the API from the browser.
 app.add_middleware(
@@ -21,6 +22,8 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(stores.router)
 app.include_router(cameras.router)
+# insights goes before events, otherwise /events/{event_id} would capture /events/stats.
+app.include_router(insights.router)
 app.include_router(events.router)
 app.include_router(agent.router)
 

@@ -27,6 +27,10 @@ async function send(path, { headers, ...options } = {}) {
   return res;
 }
 
+// "?a=1&b=2" from an object, leaving out empty values.
+const query = (params) =>
+  "?" + new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ""));
+
 async function request(path, { method = "GET", body } = {}) {
   const res = await send(path, {
     method,
@@ -50,7 +54,7 @@ async function errorMessage(res) {
 
 export async function apiBlob(path) {
   const res = await send(path);
-  if (!res.ok) throw new ApiError(res.status, "File not found");
+  if (!res.ok) throw new ApiError(res.status, await errorMessage(res));
   return res.blob();
 }
 
@@ -72,11 +76,9 @@ export const api = {
   zones: (id) => request(`/cameras/${id}/zones`),
   saveZones: (id, zones) => request(`/cameras/${id}/zones`, { method: "PUT", body: zones }),
 
-  events: (params = {}) =>
-    request(
-      "/events?" +
-        new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "")),
-    ),
+  events: (params = {}) => request("/events" + query(params)),
+  stats: (range) => request("/events/stats" + query(range)),
+  exportEvents: (range) => apiBlob("/events/export.csv" + query(range)),
   event: (id) => request(`/events/${id}`),
   review: (id, status) => request(`/events/${id}/review`, { method: "POST", body: { status } }),
 };
