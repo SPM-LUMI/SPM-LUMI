@@ -40,6 +40,8 @@ STORE_ENDPOINTS = [
     ("GET", "/cameras/1/zones", None),
     ("PUT", "/cameras/1/zones", ZONES),
     ("GET", "/events", None),
+    ("GET", "/events/stats", None),
+    ("GET", "/events/export.csv", None),
     ("GET", "/events/1", None),
     ("POST", "/events/1/review", {"status": "confirmed"}),
     ("GET", "/events/1/clip", None),
