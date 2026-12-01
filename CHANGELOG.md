@@ -16,8 +16,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - CSV export of a date range's events, protected against spreadsheet formula injection.
 - `GET /events/stats` and `GET /events/export.csv` API endpoints.
 - This changelog and a documented release process.
-- Change control, branch protection and CI/CD policies, a pull request template, frontend and Docker CI workflows and
-  Dependabot ([#2](https://github.com/SPM-LUMI/SPM-LUMI/pull/2)).
 
 ### Changed
 
@@ -27,15 +25,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Failed media and file downloads show the server's error message instead of always "File not found".
 
-## [0.1.0] - 2026-11-24
+## [0.1.0] - 2026-12-01
 
-Baseline MVP, recorded after the fact; it was not tagged.
+Baseline MVP.
 
 ### Added
 
 - FastAPI and PostgreSQL backend: authentication, stores, cameras, zones, events and edge-agent endpoints.
 - React dashboard: login, store setup, live alerts, event log, event review, cameras and zone editor.
 - Backend test suite and CI, test plan, Docker Compose development stack.
+- Change control, branch protection and CI/CD policies, a pull request template, frontend and Docker CI workflows and
+  Dependabot ([#2](https://github.com/SPM-LUMI/SPM-LUMI/pull/2)).
 
 [Unreleased]: https://github.com/SPM-LUMI/SPM-LUMI/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/SPM-LUMI/SPM-LUMI/releases/tag/v0.2.0
+[0.2.0]: https://github.com/SPM-LUMI/SPM-LUMI/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/SPM-LUMI/SPM-LUMI/releases/tag/v0.1.0
